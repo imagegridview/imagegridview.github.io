@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Grid View : Press 'h' for help</title>
+  <script src='tailwindcss.min.js'></script>
+  <link rel='icon' href='data:;base64,='>
+  <style>
+    .image-crop {
+      object-fit: cover;
+      width: 500px;
+      height: 500px;
+    }
+    .modal-img {
+      max-height: 90vh;
+      max-width: 90vw;
+      object-fit: contain;
+      margin: auto;
+    }
+</style>
+</head>
+<body class="bg-gray-100 text-gray-900">
+
+<div id="noImagesMessage" class="fixed inset-0 bg-black bg-opacity-70 text-white text-xl font-semibold z-50 hidden">
+  No images to display...press 'o' key to start
+</div>
+
+  <!-- Dropzone Container -->
+<div id="dropzoneContainer" class="fixed inset-0 flex items-center justify-center bg-white z-40">
+  <!-- Dropzone -->
+  <div id="dropzone" tabindex="0" role="button" aria-label="Upload images" class="w-full max-w-2xl h-fit p-8 border-4 border-dashed border-gray-400 flex items-center justify-center text-lg cursor-pointer hover:bg-gray-200 relative">
+
+    <!-- Input for individual images -->
+    <input type="file" id="fileInput" accept="image/*" multiple hidden />
+    <!-- Input for folders only -->
+    <!-- <input type="file" id="fileInput" accept="image/*" webkitdirectory directory multiple hidden /> -->
+
+    <div class="flex flex-col">
+      <p class="mb-0 text-center text-2xl">Drag &amp; drop images here</p>
+      <p class="mb-8 text-center">or click/press enter to select a folder</p>
+      
+      <p class="mb-2 text-center"><span class="border-b-black border-b-2">KEYBOARD SHORTCUTS</span> <br/><span class="italic">(*press again to toggle back)</span></p>
+      
+
+
+<table class="ml-4 w-full border-collapse">
+    <tr class="mb-2">
+      <td>
+        <div class="inline-block bg-gray-100 px-2 py-1 rounded">h</div>
+      </td>
+      <td>HELP* (show this screen)</td>
+    </tr>
+
+    <tr>
+      <th class="text-left font-bold pt-4" colspan="2">
+        <span class="w-fit bg-black text-white p-1">Grid view</span>
+      </th>
+    </tr>
+    <tr class="mb-2">
+      <td class="w-36">
+        <div class="inline-block bg-gray-100 px-2 py-1 rounded">
+          All arrow keys
+        </div>
+      </td>
+      <td>Move between images in grid</td>
+    </tr>
+    <tr class="mb-2">
+      <td>
+        <div class="inline-block bg-gray-100 px-2 py-1 rounded">Enter</div>
+      </td>
+      <td>View that image in presentation view</td>
+    </tr>
+    
+    <!-- <tr class="mb-2">
+      <td>
+        <div class="inline-block bg-gray-100 px-2 py-1 rounded">o</div>
+      </td>
+      <td>Open the dropzone / file upload dialogue*</td>
+    </tr> -->
+
+    <tr class="mb-2">
+      <td>
+        <div class="inline-block bg-gray-100 px-2 py-1 rounded">c</div>
+      </td>
+      <td>Clear all images</td>
+    </tr>
+
+    <tr><td class="pt-2"></td></tr>
+    <tr class="text-center">
+      <td colspan="2" class="italic">Hover mouse over any image to show file name</td>
+    </tr>
+    
+    <tr>
+      <th class="pt-6 text-left font-bold" colspan="2">
+        <span class="w-fit bg-black text-white p-1">Presentation view</span>
+      </th>
+    </tr>
+    <tr class="mb-2">
+      <td class="w-64">
+        <div class="inline-block bg-gray-100 px-2 py-1 rounded"> Left/Right Arrow keys</div>
+      </td>
+      <td>Move between images</td>
+    </tr>
+    <tr class="mb-2 text-green-600">
+      <td>
+        <div class="inline-block bg-gray-100 px-2 py-1 rounded">g</div>
+      </td>
+      <td>Return to grid view</td>
+    </tr>
+
+    <tr class="h-8"><td></td></tr>
+
+    <tr class="mb-2">
+      <td>
+        <div class="inline-block bg-gray-100 px-2 py-1 rounded">f</div>
+      </td>
+      <td>Open full screen mode</td>
+    </tr>
+    <tr class="mb-8">
+      <td>
+        <div class="inline-block bg-gray-100 px-2 py-1 rounded font-bold">Escape &rarr;</div>
+      </td>
+      <td class="font-bold">Close full screen mode <br/>(BROWSER DEFAULT)</td>
+    </tr>
+</table>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Image Grid -->
+  <div id="imageGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 p-4 justify-items-center"></div>
+
+  <!-- Modal -->
+  <div id="modal" class="fixed inset-0 bg-black bg-opacity-80 hidden items-center justify-center z-50">
+    <div class="absolute inset-0" id="modalBackdrop"></div>
+    <img id="modalImage" class="modal-img z-10 rounded shadow-lg" />
+    <button id="closeModal" class="absolute top-4 right-4 text-white text-3xl font-bold z-10">&times;</button>
+    <button id="prevImage" class="absolute left-4 top-1/2 transform -translate-y-1/2 text-white text-4xl z-10">&#8592;</button>
+    <button id="nextImage" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-white text-4xl z-10">&#8594;</button>
+  </div>
+
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
