@@ -23,7 +23,7 @@
 <body class="bg-gray-100 text-gray-900">
 
 <div id="noImagesMessage" class="fixed inset-0 bg-black bg-opacity-70 text-white text-xl font-semibold z-50 hidden">
-  No images to display...press 'o' key to start
+  No images to display...press 'h' key to start
 </div>
 
   <!-- Dropzone Container -->
@@ -71,13 +71,6 @@
       </td>
       <td>View that image in presentation view</td>
     </tr>
-    
-    <!-- <tr class="mb-2">
-      <td>
-        <div class="inline-block bg-gray-100 px-2 py-1 rounded">o</div>
-      </td>
-      <td>Open the dropzone / file upload dialogue*</td>
-    </tr> -->
 
     <tr class="mb-2">
       <td>
@@ -111,6 +104,14 @@
 
     <tr class="h-8"><td></td></tr>
 
+
+    <tr class="mb-2">
+      <td>
+        <div class="inline-block bg-gray-100 px-2 py-1 rounded">t</div>
+      </td>
+      <td>Change modal background color</td>
+    </tr>
+
     <tr class="mb-2">
       <td>
         <div class="inline-block bg-gray-100 px-2 py-1 rounded">f</div>
@@ -133,9 +134,9 @@
   <div id="imageGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 p-4 justify-items-center"></div>
 
   <!-- Modal -->
-  <div id="modal" class="fixed inset-0 bg-black bg-opacity-80 hidden items-center justify-center z-50">
+  <div id="modal" class="fixed inset-0 bg-black bg-opacity-100 hidden items-center justify-center z-50">
     <div class="absolute inset-0" id="modalBackdrop"></div>
-    <img id="modalImage" class="modal-img z-10 rounded shadow-lg" />
+    <img id="modalImage" class="modal-img z-10" />
     <button id="closeModal" class="absolute top-4 right-4 text-white text-3xl font-bold z-10">&times;</button>
     <button id="prevImage" class="absolute left-4 top-1/2 transform -translate-y-1/2 text-white text-4xl z-10">&#8592;</button>
     <button id="nextImage" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-white text-4xl z-10">&#8594;</button>

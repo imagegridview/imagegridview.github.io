@@ -226,6 +226,26 @@ function openModal(index) {
   modal.classList.add("flex");
 }
 
+// t switches bg color black and white and updates left right arrow color
+document.addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() === "t") {
+    modal.classList.toggle("bg-white");
+    modal.classList.toggle("bg-black");
+
+    // Adjust text color based on modal background
+    const isWhiteBg = modal.classList.contains("bg-white");
+
+    prevImage.classList.toggle("text-black", isWhiteBg);
+    prevImage.classList.toggle("text-white", !isWhiteBg);
+    nextImage.classList.toggle("text-black", isWhiteBg);
+    nextImage.classList.toggle("text-white", !isWhiteBg);
+
+    closeModal.classList.toggle("text-black", isWhiteBg);
+    closeModal.classList.toggle("text-white", !isWhiteBg)
+  }
+});
+
+
 function closeModalView() {
   modal.classList.add("hidden");
   modal.classList.remove("flex");
